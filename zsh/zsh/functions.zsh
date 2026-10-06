@@ -1,5 +1,5 @@
 #---[ Functions ]----------------------------------------------------
-function mkcd() { mkdir -p "$1" && cd "$1"; }
+function mkcd() { [[ -z "$1" ]] && return 1; mkdir -p "$1" && cd "$1"; }
 
 function up() {
     local d=""

@@ -83,8 +83,8 @@ fi
 
 ABS_PATH=$(realpath "$WALLPAPER")
 
-mkdir -p "$CACHE"
-ln -sf "$ABS_PATH" "$CACHE/current.png"
+mkdir -p "$CACHE_DIR"
+ln -sf "$ABS_PATH" "$CACHE_DIR/current.png"
 awww img "$ABS_PATH" \
     --transition-type grow \
     --transition-pos 0.5,0.99 \

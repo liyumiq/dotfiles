@@ -57,7 +57,7 @@ _zplugin_load() {
         mkdir -p "$ZPLUGINDIR"
         echo "📦 Installing ${name}..."
         git clone --depth=1 --quiet "https://github.com/${repo_full}" "$plugin_path" \
-            || { echo "❌ ERROR: failed to install ${name}" >&2; return 1; }
+            || { echo "ERROR: failed to install ${name}" >&2; return 1; }
     fi
 
     if [[ -d "${plugin_path}/src" ]]; then
@@ -76,7 +76,7 @@ _zplugin_load() {
         if (( ${#fallback} > 0 )); then
             source "${fallback[1]}"
         else
-            echo "⚠️ WARNING: Could not find entry point for ${name}" >&2
+            echo "WARNING: Could not find entry point for ${name}" >&2
         fi
     fi
 
@@ -89,7 +89,7 @@ _zplugin_cleanup() {
     local active_plugins=()
     local p dir dname
 
-    for p in "${plugins[@]}"; do
+    for p in "${plugins[@]}" "${deferred_plugins[@]}"; do
         active_plugins+=("${p#*/}")
     done
 
@@ -97,7 +97,7 @@ _zplugin_cleanup() {
         dname="${dir:t}"
         
         if [[ ${active_plugins[(Ie)$dname]} -eq 0 ]]; then
-            echo "🗑️ Deleting $dname..."
+            echo "Deleting $dname..."
             rm -rf "$dir"
         fi
     done
@@ -109,7 +109,7 @@ zplugin-update() {
     _zplugin_cleanup
 
     if [[ ! -d "$ZPLUGINDIR" ]]; then
-        echo "⚠️ No plugins installed"
+        echo "No plugins installed"
         return 0
     fi
 
@@ -119,7 +119,7 @@ zplugin-update() {
             git -C "$dir" pull --ff-only --autostash --quiet || echo "Failed to update ${dir:t}"
         fi
     done
-    echo -e "\n✨ All plugins updated!"
+    echo -e "\nAll plugins updated!"
 }
 
 #---[ Initialization ]-----------------------------------------------

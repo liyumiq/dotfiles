@@ -19,7 +19,7 @@ calias "find" "fd"
 calias "grep" "rg"
 calias "cd" "z"
 calias "ls" "eza -a --icons=always"
-alias ll="ls -lAh"
+alias lh="ls -lAh"
 
 # Abbreviations
 calias "n" "nvim"

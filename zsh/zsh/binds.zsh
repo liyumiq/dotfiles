@@ -7,6 +7,10 @@ bindkey '^[[3;5~' kill-word
 bindkey '^[OA' history-substring-search-up
 bindkey '^[OB' history-substring-search-down
 
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey '^E' edit-command-line
+
 sudo-command-line() {
     [[ -z $BUFFER ]] && LBUFFER="$(fc -ln -1)"
     if [[ $BUFFER == sudo\ * ]]; then

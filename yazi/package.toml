@@ -1,27 +1,22 @@
 [[plugin.deps]]
-use = "uhs-robert/recycle-bin"
-rev = "fa68711"
-hash = "8714306b5cac6359edbacbf545fbd691"
+use = "yazi-rs/plugins:jump-to-char"
+rev = "6229767"
+hash = "7a4b4237223aaa94e589d1c01a23542a"
 
 [[plugin.deps]]
 use = "boydaihungst/mediainfo"
-rev = "75f93be"
-hash = "defd59f9ca77ad958e7d86ae56a2736f"
+rev = "f1cec0b"
+hash = "fd9312e974c63438b1f8737711462d52"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:git"
+rev = "6229767"
+hash = "347cc6b190eb0c2fd60513cc7ae37412"
 
 [[plugin.deps]]
 use = "KKV9/compress"
-rev = "46a6b9f"
-hash = "771af2becc575a3f43d0542de823969d"
-
-[[plugin.deps]]
-use = "grappas/wl-clipboard"
-rev = "e9a38e4"
-hash = "6b8e5d6b09626facec713923d3ddb54b"
-
-[[plugin.deps]]
-use = "AnirudhG07/plugins-yazi:copy-file-contents"
-rev = "71545f4"
-hash = "f8530ee84fee95dbcc26bb1d8d8019c7"
+rev = "80e5268"
+hash = "868db729374b97871bc30b96d0e9061f"
 
 [flavor]
 deps = []

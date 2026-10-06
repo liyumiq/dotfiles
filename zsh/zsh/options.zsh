@@ -13,9 +13,9 @@ setopt HIST_FIND_NO_DUPS
 
 #---[ Shell Behaviour ]----------------------------------------------
 setopt NUMERIC_GLOB_SORT
+setopt GLOBDOTS
 setopt AUTOCD
 setopt NOBEEP
-setopt GLOBDOTS
 
 autoload -U select-word-style
 select-word-style bash

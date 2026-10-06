@@ -5,6 +5,7 @@ ZSH_LOCAL="$ZCONFDIR/local.zsh"
 [[ ! -f "$ZSH_LOCAL" ]] && cp "$ZSH_LOCAL.example" "$ZSH_LOCAL"
 
 local config_files=(
+    "environment.zsh"
     "options.zsh"
     "functions.zsh"
     "plugins.zsh"
