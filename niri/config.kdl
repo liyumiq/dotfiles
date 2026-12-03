@@ -1,0 +1,29 @@
+include "./config/autostart.kdl"
+include "./config/binds.kdl"
+include "./config/theming.kdl"
+include "./config/windowrules.kdl"
+
+recent-windows {
+    binds {
+    }
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+input {
+    keyboard {
+        xkb {
+            layout "us,ru"
+            options "grp:caps_toggle" 
+        }
+        track-layout "window"
+    }
+    touchpad {
+        tap
+    }
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+include optional=true "./config/local.kdl"

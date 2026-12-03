@@ -11,6 +11,7 @@ show_help() {
     echo "  [starship]    Starship Prompt"
     echo "  [yazi]        Yazi File Manager"
     echo "  [zsh]         Zsh Shell"
+    echo "  [niri]        Niri WM Config"
 }
 
 backup() {
@@ -50,6 +51,12 @@ for arg; do
             ln -sf "$DOTS/zsh/.zshrc" "$HOME"
             ln -sf "$DOTS/zsh/zsh" "$CONF"
             echo "Installed Zsh"
+            ;;
+        niri)
+            backup "$HOME/.config/niri"
+            ln -sf "$DOTS/niri" "$HOME/.config"
+            touch "$HOME/.config/niri/config/local.kdl"
+            echo "Installed Niri"
             ;;
         *)
             echo "Invalid config \"$arg\""
